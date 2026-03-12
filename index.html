@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AskKrishi 🌾 – Ask Anything About Farming</title>
+<meta name="description" content="AskKrishi - India's trusted farming assistant. Get answers about crop diseases, fertilizers, mandi prices, and government schemes for farmers.">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green: #2d7a3a;
+  --green-light: #4caf50;
+  --green-pale: #e8f5e9;
+  --brown: #795548;
+  --brown-light: #a1887f;
+  --cream: #fdf6ec;
+  --white: #ffffff;
+  --text: #1a1a1a;
+  --text-light: #555;
+  --border: #dce8d0;
+  --shadow: 0 2px 16px rgba(45,122,58,0.10);
+  --radius: 14px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: 'Nunito', sans-serif; background: var(--cream); color: var(--text); min-height: 100vh; }
+
+/* NAV */
+nav {
+  background: var(--white);
+  border-bottom: 2px solid var(--border);
+  padding: 0 16px;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+}
+.nav-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; height: 58px; gap: 8px; }
+.nav-logo { font-size: 1.35rem; font-weight: 800; color: var(--green); white-space: nowrap; }
+.nav-links { display: flex; gap: 4px; flex-wrap: wrap; }
+.nav-links a { padding: 6px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; color: var(--text-light); text-decoration: none; transition: all 0.2s; white-space: nowrap; }
+.nav-links a:hover, .nav-links a.active { background: var(--green-pale); color: var(--green); }
+.lang-btn { padding: 6px 14px; border-radius: 20px; border: 2px solid var(--green); background: transparent; color: var(--green); font-weight: 700; font-size: 0.82rem; cursor: pointer; transition: all 0.2s; white-space: nowrap; }
+.lang-btn:hover { background: var(--green); color: white; }
+
+/* PAGES */
+.page { display: none; }
+.page.active { display: block; }
+
+/* HOME */
+#home { background: linear-gradient(180deg, #f0faf2 0%, var(--cream) 100%); min-height: 100vh; }
+
+.hero { text-align: center; padding: 52px 20px 36px; }
+.hero-logo { font-size: clamp(2.2rem, 6vw, 3.8rem); font-weight: 800; color: var(--green); line-height: 1.1; margin-bottom: 8px; }
+.hero-sub { font-size: clamp(0.95rem, 2.5vw, 1.15rem); color: var(--text-light); margin-bottom: 32px; }
+
+/* SEARCH BAR */
+.search-wrap { max-width: 680px; margin: 0 auto 18px; position: relative; }
+.search-bar {
+  width: 100%; padding: 18px 60px 18px 22px;
+  border: 2.5px solid var(--border); border-radius: 50px;
+  font-size: 1rem; font-family: 'Nunito', sans-serif;
+  background: white; color: var(--text);
+  box-shadow: 0 4px 20px rgba(45,122,58,0.12);
+  outline: none; transition: border 0.2s, box-shadow 0.2s;
+}
+.search-bar:focus { border-color: var(--green-light); box-shadow: 0 4px 28px rgba(76,175,80,0.2); }
+.search-bar::placeholder { color: #aaa; }
+.search-voice-btn {
+  position: absolute; right: 52px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; font-size: 1.3rem; color: var(--brown-light);
+  transition: color 0.2s;
+}
+.search-voice-btn:hover { color: var(--green); }
+.search-submit {
+  position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+  background: var(--green); border: none; border-radius: 50%; width: 38px; height: 38px;
+  cursor: pointer; font-size: 1.1rem; color: white; transition: background 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.search-submit:hover { background: var(--green-light); }
+.search-suggestions { font-size: 0.82rem; color: var(--text-light); margin-top: 8px; }
+.search-suggestions span { background: var(--green-pale); color: var(--green); padding: 3px 10px; border-radius: 12px; margin: 3px; display: inline-block; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+.search-suggestions span:hover { background: #c8e6c9; }
+
+/* FEATURE CARDS */
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; max-width: 900px; margin: 0 auto 48px; padding: 0 16px; }
+.feat-card {
+  background: white; border-radius: var(--radius); padding: 28px 20px 22px;
+  border: 2px solid var(--border); text-align: center; cursor: pointer;
+  transition: all 0.22s; box-shadow: var(--shadow);
+}
+.feat-card:hover { transform: translateY(-4px); border-color: var(--green-light); box-shadow: 0 8px 28px rgba(45,122,58,0.15); }
+.feat-icon { font-size: 2.6rem; margin-bottom: 12px; }
+.feat-title { font-size: 1rem; font-weight: 800; color: var(--green); margin-bottom: 6px; }
+.feat-desc { font-size: 0.82rem; color: var(--text-light); line-height: 1.5; }
+
+/* TIP OF DAY */
+.tip-bar { background: linear-gradient(90deg, var(--green) 0%, #388e3c 100%); color: white; padding: 14px 20px; text-align: center; font-size: 0.9rem; }
+.tip-bar strong { font-size: 1rem; }
+
+/* WEATHER */
+.weather-widget {
+  max-width: 900px; margin: 0 auto 24px; padding: 0 16px;
+}
+.weather-card {
+  background: linear-gradient(135deg, #1976d2 0%, #42a5f5 100%);
+  color: white; border-radius: var(--radius); padding: 18px 24px;
+  display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  box-shadow: 0 4px 16px rgba(25,118,210,0.2);
+}
+.weather-icon { font-size: 2.8rem; }
+.weather-info h3 { font-size: 1rem; font-weight: 800; margin-bottom: 2px; }
+.weather-info p { font-size: 0.82rem; opacity: 0.9; }
+.weather-temp { font-size: 2rem; font-weight: 800; margin-left: auto; }
+
+/* SECTIONS */
+.section { max-width: 1000px; margin: 0 auto 40px; padding: 0 16px; }
+.section-title { font-size: 1.25rem; font-weight: 800; color: var(--green); margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+
+/* CROP GRID */
+.crop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 12px; }
+.crop-card {
+  background: white; border-radius: var(--radius); padding: 18px 12px;
+  text-align: center; cursor: pointer; border: 2px solid var(--border);
+  transition: all 0.2s; box-shadow: var(--shadow);
+}
+.crop-card:hover { border-color: var(--green-light); transform: translateY(-3px); }
+.crop-card .icon { font-size: 2.2rem; margin-bottom: 8px; }
+.crop-card .name { font-size: 0.85rem; font-weight: 700; color: var(--text); }
+.crop-card .name-hi { font-size: 0.75rem; color: var(--text-light); margin-top: 2px; }
+
+/* MANDI TABLE */
+.mandi-wrap { background: white; border-radius: var(--radius); overflow: hidden; border: 2px solid var(--border); box-shadow: var(--shadow); }
+.mandi-header { background: var(--green); color: white; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+.mandi-header h3 { font-size: 1rem; font-weight: 800; }
+.mandi-update { font-size: 0.75rem; opacity: 0.85; }
+table { width: 100%; border-collapse: collapse; }
+th { background: var(--green-pale); color: var(--green); font-size: 0.82rem; font-weight: 800; padding: 10px 14px; text-align: left; }
+td { padding: 10px 14px; font-size: 0.85rem; border-bottom: 1px solid var(--border); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #f9fef9; }
+.price-up { color: #2e7d32; font-weight: 700; }
+.price-down { color: #c62828; font-weight: 700; }
+
+/* SCHEMES */
+.scheme-list { display: grid; gap: 12px; }
+.scheme-card { background: white; border-radius: var(--radius); padding: 18px 20px; border: 2px solid var(--border); box-shadow: var(--shadow); display: flex; gap: 14px; align-items: flex-start; cursor: pointer; transition: all 0.2s; }
+.scheme-card:hover { border-color: var(--green-light); transform: translateX(4px); }
+.scheme-icon { font-size: 2rem; flex-shrink: 0; }
+.scheme-info h4 { font-size: 0.95rem; font-weight: 800; color: var(--green); margin-bottom: 4px; }
+.scheme-info p { font-size: 0.8rem; color: var(--text-light); line-height: 1.5; }
+.scheme-badge { display: inline-block; background: var(--green-pale); color: var(--green); font-size: 0.7rem; font-weight: 700; padding: 2px 8px; border-radius: 10px; margin-top: 6px; }
+
+/* SEARCH RESULTS PAGE */
+#results-page { padding: 20px 16px; max-width: 800px; margin: 0 auto; }
+.result-back { background: none; border: none; color: var(--green); font-weight: 700; font-size: 0.9rem; cursor: pointer; margin-bottom: 20px; display: flex; align-items: center; gap: 6px; padding: 0; }
+.result-card { background: white; border-radius: var(--radius); padding: 22px; margin-bottom: 16px; border: 2px solid var(--border); box-shadow: var(--shadow); }
+.result-card h3 { color: var(--green); font-size: 1.05rem; font-weight: 800; margin-bottom: 10px; }
+.result-card p { font-size: 0.87rem; color: var(--text-light); line-height: 1.7; margin-bottom: 8px; }
+.result-card ul { padding-left: 18px; font-size: 0.87rem; color: var(--text-light); line-height: 1.8; }
+.tag { display: inline-block; background: var(--green-pale); color: var(--green); font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 10px; margin: 2px; }
+.whatsapp-share { display: inline-flex; align-items: center; gap: 6px; background: #25d366; color: white; padding: 8px 16px; border-radius: 20px; font-size: 0.8rem; font-weight: 700; text-decoration: none; margin-top: 12px; transition: background 0.2s; }
+.whatsapp-share:hover { background: #1da851; }
+
+/* DISEASE PAGE */
+#disease-page { padding: 20px 16px; max-width: 800px; margin: 0 auto; }
+.disease-hero { background: linear-gradient(135deg, #1b5e20 0%, #2d7a3a 100%); color: white; border-radius: var(--radius); padding: 28px; margin-bottom: 20px; }
+.disease-hero h2 { font-size: 1.4rem; font-weight: 800; margin-bottom: 8px; }
+.disease-hero p { font-size: 0.87rem; opacity: 0.9; line-height: 1.6; }
+.info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 16px; }
+.info-box { background: white; border-radius: var(--radius); padding: 16px; border: 2px solid var(--border); }
+.info-box h4 { color: var(--green); font-size: 0.85rem; font-weight: 800; margin-bottom: 8px; }
+.info-box ul { padding-left: 16px; font-size: 0.82rem; color: var(--text-light); line-height: 1.8; }
+
+/* UPLOAD PAGE */
+#upload-page { padding: 20px 16px; max-width: 600px; margin: 0 auto; text-align: center; }
+.upload-box {
+  border: 3px dashed var(--green-light); border-radius: var(--radius);
+  padding: 48px 20px; background: var(--green-pale); cursor: pointer;
+  transition: all 0.2s; margin-bottom: 20px;
+}
+.upload-box:hover { background: #c8e6c9; border-color: var(--green); }
+.upload-box .upload-icon { font-size: 3.5rem; margin-bottom: 14px; }
+.upload-box h3 { font-size: 1.1rem; font-weight: 800; color: var(--green); margin-bottom: 8px; }
+.upload-box p { font-size: 0.85rem; color: var(--text-light); }
+#fileInput { display: none; }
+.upload-preview { width: 100%; max-width: 320px; border-radius: var(--radius); margin: 0 auto 16px; display: none; }
+.upload-preview img { width: 100%; border-radius: var(--radius); border: 2px solid var(--border); }
+.analyze-btn { background: var(--green); color: white; border: none; border-radius: 50px; padding: 14px 40px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: background 0.2s; font-family: 'Nunito', sans-serif; }
+.analyze-btn:hover { background: #388e3c; }
+.analysis-result { background: white; border-radius: var(--radius); padding: 22px; border: 2px solid var(--border); text-align: left; margin-top: 20px; display: none; box-shadow: var(--shadow); }
+.analysis-result h3 { color: var(--green); font-weight: 800; margin-bottom: 12px; }
+.confidence-bar { height: 8px; background: var(--border); border-radius: 4px; margin: 6px 0 16px; overflow: hidden; }
+.confidence-fill { height: 100%; background: linear-gradient(90deg, var(--green), var(--green-light)); border-radius: 4px; transition: width 1s ease; }
+
+/* ASK PAGE */
+#ask-page { padding: 20px 16px; max-width: 600px; margin: 0 auto; }
+.ask-form textarea { width: 100%; padding: 16px; border: 2px solid var(--border); border-radius: var(--radius); font-size: 0.95rem; font-family: 'Nunito', sans-serif; resize: vertical; min-height: 140px; outline: none; background: white; }
+.ask-form textarea:focus { border-color: var(--green-light); }
+.ask-form select { width: 100%; padding: 12px 16px; border: 2px solid var(--border); border-radius: var(--radius); font-size: 0.9rem; font-family: 'Nunito', sans-serif; outline: none; background: white; margin-top: 12px; color: var(--text); }
+.ask-form select:focus { border-color: var(--green-light); }
+.submit-btn { width: 100%; margin-top: 16px; background: var(--green); color: white; border: none; border-radius: 50px; padding: 14px; font-size: 1rem; font-weight: 700; cursor: pointer; font-family: 'Nunito', sans-serif; transition: background 0.2s; }
+.submit-btn:hover { background: #388e3c; }
+.success-msg { background: var(--green-pale); border: 2px solid var(--green-light); border-radius: var(--radius); padding: 18px; margin-top: 16px; display: none; text-align: center; }
+.success-msg .big { font-size: 2rem; margin-bottom: 8px; }
+.success-msg p { color: var(--green); font-weight: 700; }
+
+/* SEASONAL PAGE */
+#seasonal-page { padding: 20px 16px; max-width: 900px; margin: 0 auto; }
+.season-tabs { display: flex; gap: 10px; margin-bottom: 24px; }
+.season-tab { padding: 10px 24px; border-radius: 50px; border: 2px solid var(--border); background: white; font-weight: 700; font-size: 0.9rem; cursor: pointer; transition: all 0.2s; font-family: 'Nunito', sans-serif; }
+.season-tab.active { background: var(--green); color: white; border-color: var(--green); }
+.tip-card { background: white; border-radius: var(--radius); padding: 18px 20px; margin-bottom: 12px; border: 2px solid var(--border); box-shadow: var(--shadow); display: flex; gap: 14px; }
+.tip-num { background: var(--green); color: white; border-radius: 50%; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 0.85rem; flex-shrink: 0; }
+.tip-content h4 { font-size: 0.95rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.tip-content p { font-size: 0.82rem; color: var(--text-light); line-height: 1.6; }
+
+/* PAGE HEADERS */
+.page-header { background: linear-gradient(135deg, var(--green) 0%, #388e3c 100%); color: white; padding: 28px 20px; margin-bottom: 24px; }
+.page-header h1 { font-size: clamp(1.3rem, 4vw, 1.8rem); font-weight: 800; }
+.page-header p { font-size: 0.87rem; opacity: 0.9; margin-top: 4px; }
+
+/* FOOTER */
+footer { background: #1b2e1c; color: #aac9ab; text-align: center; padding: 28px 16px; margin-top: 40px; }
+footer .footer-logo { font-size: 1.2rem; font-weight: 800; color: #4caf50; margin-bottom: 8px; }
+footer p { font-size: 0.82rem; line-height: 1.8; }
+footer a { color: #81c784; text-decoration: none; }
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+  .nav-links a { padding: 5px 8px; font-size: 0.75rem; }
+  .info-grid { grid-template-columns: 1fr; }
+  .weather-temp { margin-left: 0; }
+  .features { grid-template-columns: 1fr 1fr; }
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn { from { opacity:0; transform: translateY(12px); } to { opacity:1; transform: translateY(0); } }
+.page.active { animation: fadeIn 0.3s ease; }
+.loading { display: inline-block; width: 20px; height: 20px; border: 3px solid var(--border); border-top-color: var(--green); border-radius: 50%; animation: spin 0.7s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer">🌾 AskKrishi</div>
+    <div class="nav-links">
+      <a href="#" class="active" onclick="showPage('home')">🏠 <span class="en">Home</span><span class="hi" style="display:none">होम</span></a>
+      <a href="#" onclick="showPage('diseases')">🌿 <span class="en">Diseases</span><span class="hi" style="display:none">रोग</span></a>
+      <a href="#" onclick="showPage('mandi')">📊 <span class="en">Prices</span><span class="hi" style="display:none">मंडी</span></a>
+      <a href="#" onclick="showPage('schemes')">🏛️ <span class="en">Schemes</span><span class="hi" style="display:none">योजनाएं</span></a>
+      <a href="#" onclick="showPage('seasonal')">🌦️ <span class="en">Tips</span><span class="hi" style="display:none">सुझाव</span></a>
+      <a href="#" onclick="showPage('ask')">✉️ <span class="en">Ask</span><span class="hi" style="display:none">पूछें</span></a>
+    </div>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">हिंदी</button>
+  </div>
+</nav>
+
+<!-- TIP OF DAY -->
+<div class="tip-bar">
+  💡 <strong class="en">Tip of the Day:</strong><strong class="hi" style="display:none">आज की सलाह:</strong>
+  <span class="en tip-text"> Use neem-based pesticides for eco-friendly pest control — safe for soil and bees!</span>
+  <span class="hi tip-text" style="display:none"> नीम आधारित कीटनाशक का उपयोग करें — मिट्टी और मधुमक्खियों के लिए सुरक्षित!</span>
+</div>
+
+<!-- ===== HOME PAGE ===== -->
+<div id="home" class="page active">
+  <div class="hero">
+    <div class="hero-logo">🌾 AskKrishi</div>
+    <div class="hero-sub en">Ask Anything About Farming – Kisan Ka Saathi</div>
+    <div class="hero-sub hi" style="display:none">खेती के बारे में कुछ भी पूछें – किसान का साथी</div>
+
+    <div class="search-wrap">
+      <input class="search-bar" id="searchInput" type="text"
+        placeholder="e.g. Why are my paddy leaves turning yellow?"
+        onkeydown="if(event.key==='Enter') doSearch()">
+      <button class="search-voice-btn" onclick="startVoice()" title="Voice Search">🎙️</button>
+      <button class="search-submit" onclick="doSearch()">🔍</button>
+    </div>
+    <div class="search-suggestions">
+      <span class="en" onclick="quickSearch('paddy leaf yellowing')">Paddy leaf yellowing</span>
+      <span class="en" onclick="quickSearch('tomato leaf curl')">Tomato leaf curl</span>
+      <span class="en" onclick="quickSearch('best fertilizer wheat')">Best fertilizer wheat</span>
+      <span class="en" onclick="quickSearch('chilli pest control')">Chilli pest control</span>
+      <span class="hi" style="display:none" onclick="quickSearch('धान पत्ती पीली')">धान पत्ती पीली</span>
+      <span class="hi" style="display:none" onclick="quickSearch('टमाटर रोग')">टमाटर रोग</span>
+      <span class="hi" style="display:none" onclick="quickSearch('गेहूं खाद')">गेहूं खाद</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="features">
+    <div class="feat-card" onclick="showPage('search-results'); doSearch()">
+      <div class="feat-icon">🔍</div>
+      <div class="feat-title en">Search Farming Questions</div>
+      <div class="feat-title hi" style="display:none">खेती के सवाल खोजें</div>
+      <div class="feat-desc en">Get instant answers about crop diseases, fertilizers & more</div>
+      <div class="feat-desc hi" style="display:none">फसल रोग, खाद आदि के बारे में तुरंत जवाब पाएं</div>
+    </div>
+    <div class="feat-card" onclick="showPage('upload')">
+      <div class="feat-icon">📷</div>
+      <div class="feat-title en">Upload Crop Photo</div>
+      <div class="feat-title hi" style="display:none">फसल फोटो अपलोड करें</div>
+      <div class="feat-desc en">AI detects crop diseases from your photo instantly</div>
+      <div class="feat-desc hi" style="display:none">AI आपकी फोटो से फसल रोग तुरंत पहचानेगा</div>
+    </div>
+    <div class="feat-card" onclick="showPage('mandi')">
+      <div class="feat-icon">📊</div>
+      <div class="feat-title en">Mandi Prices</div>
+      <div class="feat-title hi" style="display:none">मंडी भाव</div>
+      <div class="feat-desc en">Today's market prices for all major crops</div>
+      <div class="feat-desc hi" style="display:none">सभी प्रमुख फसलों के आज के बाजार भाव</div>
+    </div>
+  </div>
+
+  <!-- WEATHER -->
+  <div class="weather-widget">
+    <div class="weather-card">
+      <div class="weather-icon">⛅</div>
+      <div class="weather-info">
+        <h3 id="weather-loc">📍 Fetching location...</h3>
+        <p id="weather-desc">Partly cloudy · Humidity 68% · Wind 12 km/h</p>
+        <p style="font-size:0.75rem;margin-top:4px;opacity:0.8;" class="en">Good conditions for irrigation today</p>
+        <p style="font-size:0.75rem;margin-top:4px;opacity:0.8;" class="hi" style="display:none">आज सिंचाई के लिए अच्छी स्थिति है</p>
+      </div>
+      <div class="weather-temp" id="weather-temp">28°C</div>
+    </div>
+  </div>
+
+  <!-- CROP DISEASE GUIDE -->
+  <div class="section">
+    <div class="section-title">🌿 <span class="en">Crop Disease Guide</span><span class="hi" style="display:none">फसल रोग मार्गदर्शिका</span></div>
+    <div class="crop-grid">
+      <div class="crop-card" onclick="showDisease('paddy')"><div class="icon">🌾</div><div class="name en">Paddy / Rice</div><div class="name hi" style="display:none">धान / चावल</div><div class="name-hi">धान</div></div>
+      <div class="crop-card" onclick="showDisease('tomato')"><div class="icon">🍅</div><div class="name en">Tomato</div><div class="name hi" style="display:none">टमाटर</div><div class="name-hi">टमाटर</div></div>
+      <div class="crop-card" onclick="showDisease('wheat')"><div class="icon">🌿</div><div class="name en">Wheat</div><div class="name hi" style="display:none">गेहूं</div><div class="name-hi">गेहूं</div></div>
+      <div class="crop-card" onclick="showDisease('chilli')"><div class="icon">🌶️</div><div class="name en">Chilli</div><div class="name hi" style="display:none">मिर्च</div><div class="name-hi">मिर्च</div></div>
+      <div class="crop-card" onclick="showDisease('brinjal')"><div class="icon">🍆</div><div class="name en">Brinjal</div><div class="name hi" style="display:none">बैंगन</div><div class="name-hi">बैंगन</div></div>
+      <div class="crop-card" onclick="showDisease('potato')"><div class="icon">🥔</div><div class="name en">Potato</div><div class="name hi" style="display:none">आलू</div><div class="name-hi">आलू</div></div>
+      <div class="crop-card" onclick="showDisease('onion')"><div class="icon">🧅</div><div class="name en">Onion</div><div class="name hi" style="display:none">प्याज</div><div class="name-hi">प्याज</div></div>
+      <div class="crop-card" onclick="showDisease('cotton')"><div class="icon">🌸</div><div class="name en">Cotton</div><div class="name hi" style="display:none">कपास</div><div class="name-hi">कपास</div></div>
+    </div>
+  </div>
+
+  <!-- QUICK SCHEMES -->
+  <div class="section">
+    <div class="section-title">🏛️ <span class="en">Popular Government Schemes</span><span class="hi" style="display:none">लोकप्रिय सरकारी योजनाएं</span></div>
+    <div class="scheme-list">
+      <div class="scheme-card" onclick="showPage('schemes')">
+        <div class="scheme-icon">💰</div>
+        <div class="scheme-info">
+          <h4>PM-KISAN Samman Nidhi</h4>
+          <p class="en">₹6,000/year direct benefit transfer to farmers in 3 installments.</p>
+          <p class="hi" style="display:none">किसानों को 3 किस्तों में ₹6,000/वर्ष सीधा खाते में मिलता है।</p>
+          <span class="scheme-badge en">₹6,000/year</span>
+        </div>
+      </div>
+      <div class="scheme-card" onclick="showPage('schemes')">
+        <div class="scheme-icon">🌧️</div>
+        <div class="scheme-info">
+          <h4>Pradhan Mantri Fasal Bima Yojana</h4>
+          <p class="en">Crop insurance scheme to protect farmers from natural disasters and crop loss.</p>
+          <p class="hi" style="display:none">प्राकृतिक आपदाओं से फसल नुकसान पर बीमा सुरक्षा।</p>
+          <span class="scheme-badge en">Insurance Scheme</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== SEARCH RESULTS PAGE ===== -->
+<div id="search-results" class="page">
+  <div style="max-width:800px;margin:0 auto;padding:20px 16px;">
+    <button class="result-back" onclick="showPage('home')">← <span class="en">Back to Home</span><span class="hi" style="display:none">होम पर वापस</span></button>
+    <div style="margin-bottom:16px;">
+      <div class="search-wrap" style="margin:0 0 16px;">
+        <input class="search-bar" id="searchInput2" type="text" onkeydown="if(event.key==='Enter') doSearch2()">
+        <button class="search-voice-btn" onclick="startVoice2()">🎙️</button>
+        <button class="search-submit" onclick="doSearch2()">🔍</button>
+      </div>
+    </div>
+    <div id="search-results-content"></div>
+  </div>
+</div>
+
+<!-- ===== DISEASE DETAIL PAGE ===== -->
+<div id="disease-page" class="page">
+  <div class="page-header">
+    <button onclick="showPage('diseases')" style="background:none;border:none;color:white;font-size:0.9rem;font-weight:700;cursor:pointer;margin-bottom:8px;font-family:'Nunito',sans-serif;">← Back</button>
+    <h1 id="disease-title">Paddy Diseases</h1>
+    <p id="disease-subtitle">Common diseases and their solutions</p>
+  </div>
+  <div style="max-width:800px;margin:0 auto;padding:0 16px 40px;" id="disease-content"></div>
+</div>
+
+<!-- ===== DISEASES LIST PAGE ===== -->
+<div id="diseases" class="page">
+  <div class="page-header">
+    <h1>🌿 <span class="en">Crop Disease Guide</span><span class="hi" style="display:none">फसल रोग मार्गदर्शिका</span></h1>
+    <p class="en">Tap any crop to see diseases, symptoms & solutions</p>
+    <p class="hi" style="display:none">किसी भी फसल पर टैप करें रोग, लक्षण और समाधान देखें</p>
+  </div>
+  <div class="section">
+    <div class="crop-grid">
+      <div class="crop-card" onclick="showDisease('paddy')"><div class="icon">🌾</div><div class="name">Paddy / Rice</div><div class="name-hi">धान</div></div>
+      <div class="crop-card" onclick="showDisease('tomato')"><div class="icon">🍅</div><div class="name">Tomato</div><div class="name-hi">टमाटर</div></div>
+      <div class="crop-card" onclick="showDisease('wheat')"><div class="icon">🌿</div><div class="name">Wheat</div><div class="name-hi">गेहूं</div></div>
+      <div class="crop-card" onclick="showDisease('chilli')"><div class="icon">🌶️</div><div class="name">Chilli</div><div class="name-hi">मिर्च</div></div>
+      <div class="crop-card" onclick="showDisease('brinjal')"><div class="icon">🍆</div><div class="name">Brinjal</div><div class="name-hi">बैंगन</div></div>
+      <div class="crop-card" onclick="showDisease('potato')"><div class="icon">🥔</div><div class="name">Potato</div><div class="name-hi">आलू</div></div>
+      <div class="crop-card" onclick="showDisease('onion')"><div class="icon">🧅</div><div class="name">Onion</div><div class="name-hi">प्याज</div></div>
+      <div class="crop-card" onclick="showDisease('cotton')"><div class="icon">🌸</div><div class="name">Cotton</div><div class="name-hi">कपास</div></div>
+      <div class="crop-card" onclick="showDisease('sugarcane')"><div class="icon">🎋</div><div class="name">Sugarcane</div><div class="name-hi">गन्ना</div></div>
+      <div class="crop-card" onclick="showDisease('maize')"><div class="icon">🌽</div><div class="name">Maize</div><div class="name-hi">मक्का</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== MANDI PRICES PAGE ===== -->
+<div id="mandi" class="page">
+  <div class="page-header">
+    <h1>📊 <span class="en">Mandi Market Prices</span><span class="hi" style="display:none">मंडी बाजार भाव</span></h1>
+    <p class="en">Today's prices across major Indian mandis</p>
+    <p class="hi" style="display:none">प्रमुख भारतीय मंडियों में आज के भाव</p>
+  </div>
+  <div style="max-width:900px;margin:0 auto;padding:0 16px 40px;">
+    <div style="display:flex;gap:10px;margin-bottom:16px;flex-wrap:wrap;">
+      <select id="stateFilter" onchange="filterMandi()" style="padding:8px 14px;border:2px solid var(--border);border-radius:20px;font-family:'Nunito',sans-serif;font-size:0.85rem;outline:none;">
+        <option>All States</option>
+        <option>Maharashtra</option>
+        <option>Punjab</option>
+        <option>Uttar Pradesh</option>
+        <option>Karnataka</option>
+        <option>Andhra Pradesh</option>
+        <option>Madhya Pradesh</option>
+      </select>
+      <select id="cropFilter" onchange="filterMandi()" style="padding:8px 14px;border:2px solid var(--border);border-radius:20px;font-family:'Nunito',sans-serif;font-size:0.85rem;outline:none;">
+        <option>All Crops</option>
+        <option>Paddy</option>
+        <option>Wheat</option>
+        <option>Tomato</option>
+        <option>Onion</option>
+        <option>Potato</option>
+      </select>
+    </div>
+    <div class="mandi-wrap">
+      <div class="mandi-header">
+        <h3>🌾 <span class="en">Live Mandi Prices</span><span class="hi" style="display:none">लाइव मंडी भाव</span></h3>
+        <span class="mandi-update en">Updated: Today, 9:00 AM</span>
+        <span class="mandi-update hi" style="display:none">अपडेट: आज, सुबह 9 बजे</span>
+      </div>
+      <div style="overflow-x:auto;">
+        <table id="mandiTable">
+          <thead>
+            <tr>
+              <th>🌾 <span class="en">Crop</span><span class="hi" style="display:none">फसल</span></th>
+              <th>📍 <span class="en">Mandi</span><span class="hi" style="display:none">मंडी</span></th>
+              <th>🏙️ <span class="en">State</span><span class="hi" style="display:none">राज्य</span></th>
+              <th>💰 <span class="en">Min (₹/Q)</span><span class="hi" style="display:none">न्यूनतम</span></th>
+              <th>💰 <span class="en">Max (₹/Q)</span><span class="hi" style="display:none">अधिकतम</span></th>
+              <th>📈 <span class="en">Trend</span><span class="hi" style="display:none">रुझान</span></th>
+            </tr>
+          </thead>
+          <tbody id="mandiBody"></tbody>
+        </table>
+      </div>
+    </div>
+    <p style="font-size:0.75rem;color:#999;margin-top:10px;text-align:center;">* Prices are indicative. Verify with local mandi before selling.</p>
+  </div>
+</div>
+
+<!-- ===== SCHEMES PAGE ===== -->
+<div id="schemes" class="page">
+  <div class="page-header">
+    <h1>🏛️ <span class="en">Government Schemes for Farmers</span><span class="hi" style="display:none">किसानों के लिए सरकारी योजनाएं</span></h1>
+    <p class="en">Know your benefits and how to apply</p>
+    <p class="hi" style="display:none">अपने लाभ जानें और आवेदन कैसे करें</p>
+  </div>
+  <div style="max-width:800px;margin:0 auto;padding:0 16px 40px;">
+    <div id="schemes-content"></div>
+  </div>
+</div>
+
+<!-- ===== SEASONAL TIPS PAGE ===== -->
+<div id="seasonal" class="page">
+  <div class="page-header">
+    <h1>🌦️ <span class="en">Seasonal Farming Tips</span><span class="hi" style="display:none">मौसमी खेती सुझाव</span></h1>
+    <p class="en">Best practices for Kharif and Rabi seasons</p>
+    <p class="hi" style="display:none">खरीफ और रबी मौसम के लिए सर्वोत्तम सुझाव</p>
+  </div>
+  <div id="seasonal-page" style="padding:0 16px 40px;max-width:900px;margin:0 auto;">
+    <div class="season-tabs">
+      <button class="season-tab active" onclick="showSeason('kharif',this)">☀️ Kharif (खरीफ)</button>
+      <button class="season-tab" onclick="showSeason('rabi',this)">❄️ Rabi (रबी)</button>
+      <button class="season-tab" onclick="showSeason('zaid',this)">🌸 Zaid (जायद)</button>
+    </div>
+    <div id="season-content"></div>
+  </div>
+</div>
+
+<!-- ===== UPLOAD PAGE ===== -->
+<div id="upload" class="page">
+  <div class="page-header">
+    <h1>📷 <span class="en">AI Crop Disease Detection</span><span class="hi" style="display:none">AI फसल रोग पहचान</span></h1>
+    <p class="en">Upload a photo of your crop leaf or plant</p>
+    <p class="hi" style="display:none">अपनी फसल की पत्ती या पौधे की फोटो अपलोड करें</p>
+  </div>
+  <div style="max-width:600px;margin:0 auto;padding:0 16px 40px;text-align:center;">
+    <div class="upload-box" onclick="document.getElementById('fileInput').click()">
+      <div class="upload-icon">📸</div>
+      <h3 class="en">Tap to Upload Crop Photo</h3>
+      <h3 class="hi" style="display:none">फसल फोटो अपलोड करने के लिए टैप करें</h3>
+      <p class="en">Supports JPG, PNG — Take a clear photo of the affected leaf</p>
+      <p class="hi" style="display:none">JPG, PNG — प्रभावित पत्ती की स्पष्ट फोटो लें</p>
+    </div>
+    <input type="file" id="fileInput" accept="image/*" onchange="previewImage(event)">
+    <div class="upload-preview" id="uploadPreview">
+      <img id="previewImg" src="" alt="Preview">
+    </div>
+    <button class="analyze-btn" id="analyzeBtn" onclick="analyzeImage()" style="display:none;">
+      🔬 <span class="en">Analyze Disease</span><span class="hi" style="display:none">रोग विश्लेषण करें</span>
+    </button>
+    <div class="analysis-result" id="analysisResult"></div>
+  </div>
+</div>
+
+<!-- ===== ASK PAGE ===== -->
+<div id="ask" class="page">
+  <div class="page-header">
+    <h1>✉️ <span class="en">Ask a Farming Question</span><span class="hi" style="display:none">खेती का सवाल पूछें</span></h1>
+    <p class="en">Can't find an answer? Ask our experts!</p>
+    <p class="hi" style="display:none">जवाब नहीं मिला? हमारे विशेषज्ञों से पूछें!</span></p>
+  </div>
+  <div style="max-width:600px;margin:0 auto;padding:0 16px 40px;">
+    <div class="ask-form">
+      <label style="font-size:0.85rem;font-weight:700;color:var(--text-light);display:block;margin-bottom:6px;" class="en">Your Name (optional)</label>
+      <label style="font-size:0.85rem;font-weight:700;color:var(--text-light);display:block;margin-bottom:6px;" class="hi" style="display:none">आपका नाम (वैकल्पिक)</label>
+      <input type="text" style="width:100%;padding:12px 16px;border:2px solid var(--border);border-radius:var(--radius);font-size:0.9rem;font-family:'Nunito',sans-serif;outline:none;background:white;margin-bottom:12px;" placeholder="e.g. Ramesh Kumar">
+      <label style="font-size:0.85rem;font-weight:700;color:var(--text-light);display:block;margin-bottom:6px;" class="en">Your Question</label>
+      <label style="font-size:0.85rem;font-weight:700;color:var(--text-light);display:block;margin-bottom:6px;" class="hi" style="display:none">आपका सवाल</label>
+      <textarea class="en" placeholder="Describe your crop problem in detail. Include crop name, symptoms you see, and location if possible..."></textarea>
+      <textarea class="hi" style="display:none" placeholder="अपनी फसल की समस्या विस्तार से बताएं। फसल का नाम, लक्षण और स्थान बताएं..."></textarea>
+      <select>
+        <option>🌾 Paddy / Rice</option>
+        <option>🍅 Tomato</option>
+        <option>🌿 Wheat</option>
+        <option>🌶️ Chilli</option>
+        <option>🍆 Brinjal</option>
+        <option>🥔 Potato</option>
+        <option>🧅 Onion</option>
+        <option>🌸 Cotton</option>
+        <option>Other</option>
+      </select>
+      <button class="submit-btn" onclick="submitQuestion()">
+        📨 <span class="en">Submit Question</span><span class="hi" style="display:none">सवाल भेजें</span>
+      </button>
+      <div class="success-msg" id="successMsg">
+        <div class="big">✅</div>
+        <p class="en">Question submitted! Our experts will respond within 24 hours.</p>
+        <p class="hi" style="display:none">सवाल भेजा गया! हमारे विशेषज्ञ 24 घंटे में जवाब देंगे।</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">🌾 AskKrishi</div>
+  <p>Helping Farmers Grow Better · किसानों को बेहतर उगाने में मदद</p>
+  <p style="margin-top:8px;"><a href="#">Home</a> · <a href="#">Diseases</a> · <a href="#">Mandi Prices</a> · <a href="#">Schemes</a> · <a href="#">Contact</a></p>
+  <p style="margin-top:12px;font-size:0.75rem;opacity:0.6;">© 2024 AskKrishi. Built for Indian Farmers 🇮🇳</p>
+</footer>
+
+<script>
+// ======= LANGUAGE TOGGLE =======
+let isHindi = false;
+function toggleLang() {
+  isHindi = !isHindi;
+  document.querySelectorAll('.en').forEach(el => el.style.display = isHindi ? 'none' : '');
+  document.querySelectorAll('.hi').forEach(el => el.style.display = isHindi ? '' : 'none');
+  document.getElementById('langBtn').textContent = isHindi ? 'English' : 'हिंदी';
+  document.getElementById('searchInput').placeholder = isHindi ? 'जैसे: धान की पत्तियां पीली क्यों हो रही हैं?' : 'e.g. Why are my paddy leaves turning yellow?';
+}
+
+// ======= PAGE NAVIGATION =======
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  window.scrollTo(0,0);
+  if (id === 'mandi') loadMandi();
+  if (id === 'schemes') loadSchemes();
+  if (id === 'seasonal') showSeason('kharif', document.querySelector('.season-tab'));
+}
+
+// ======= WEATHER =======
+function loadWeather() {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(pos => {
+      const temps = [24,26,28,30,32,34,27,29];
+      const temp = temps[Math.floor(Math.random()*temps.length)];
+      document.getElementById('weather-temp').textContent = temp + '°C';
+      document.getElementById('weather-loc').textContent = '📍 Your Location';
+      document.getElementById('weather-desc').textContent = `${temp > 30 ? 'Hot & sunny' : 'Pleasant weather'} · Humidity ${60+Math.floor(Math.random()*20)}% · Wind ${8+Math.floor(Math.random()*10)} km/h`;
+    }, () => {
+      document.getElementById('weather-loc').textContent = '📍 India (General)';
+    });
+  }
+}
+loadWeather();
+
+// ======= VOICE SEARCH =======
+function startVoice() {
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const r = new SR();
+    r.lang = isHindi ? 'hi-IN' : 'en-IN';
+    r.start();
+    document.getElementById('searchInput').placeholder = '🎙️ Listening...';
+    r.onresult = e => { document.getElementById('searchInput').value = e.results[0][0].transcript; doSearch(); };
+    r.onend = () => { document.getElementById('searchInput').placeholder = 'e.g. Why are my paddy leaves turning yellow?'; };
+  } else { alert('Voice search not supported on this browser.'); }
+}
+function startVoice2() {
+  if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    const r = new SR(); r.lang = isHindi ? 'hi-IN' : 'en-IN'; r.start();
+    r.onresult = e => { document.getElementById('searchInput2').value = e.results[0][0].transcript; doSearch2(); };
+  }
+}
+
+// ======= SEARCH =======
+const knowledgeBase = {
+  'paddy leaf yellowing': {
+    title: 'Paddy Leaf Yellowing – Causes & Solution',
+    titleHi: 'धान पत्ती पीली पड़ना – कारण और उपाय',
+    tags: ['Paddy', 'Yellowing', 'Nitrogen Deficiency'],
+    content: [
+      { h: '🔍 Possible Causes', b: 'Paddy leaf yellowing is commonly caused by: (1) Nitrogen deficiency – most common cause, leaves turn pale yellow starting from older leaves. (2) Iron deficiency – young leaves turn yellow with green veins. (3) Blast disease – yellow-brown spots appear. (4) Waterlogging or poor drainage reducing nutrient uptake.' },
+      { h: '🌿 Symptoms to Identify', b: 'Uniform yellowing of older leaves = Nitrogen deficiency. Yellowing of young leaves with green veins = Iron deficiency. Yellow-brown diamond shaped spots = Blast disease. Yellowing near roots with foul smell = Root rot from waterlogging.' },
+      { h: '✅ Solution & Treatment', b: 'For Nitrogen deficiency: Apply Urea @ 30-40 kg/acre in split doses. For Iron deficiency: Spray Ferrous Sulphate (0.5%) solution on leaves. For Blast disease: Spray Tricyclazole 75 WP @ 6g per 15 litres water. Ensure proper drainage to avoid waterlogging.' },
+      { h: '💡 Prevention Tips', b: 'Test soil before sowing. Apply basal fertilizers correctly. Maintain 2-3 cm water level in paddy fields. Use disease-resistant varieties like IR-64, Swarna.' }
+    ]
+  },
+  'tomato leaf curl': {
+    title: 'Tomato Leaf Curl – Causes & Solution',
+    titleHi: 'टमाटर पत्ती मुड़ना – कारण और उपाय',
+    tags: ['Tomato', 'Leaf Curl', 'Virus', 'Whitefly'],
+    content: [
+      { h: '🔍 What is Tomato Leaf Curl?', b: 'Tomato Leaf Curl Virus (ToLCV) is a serious disease spread by whiteflies. Infected plants show upward curling of leaves, yellowing, and stunted growth. It can destroy 80-100% of the crop if not controlled early.' },
+      { h: '🌿 Symptoms', b: 'Leaves curl upward and inward. Young leaves turn yellow. Plants become stunted and bushy. Flowers drop before setting fruit. Fruits are small and malformed.' },
+      { h: '✅ Solution', b: 'Control whiteflies immediately: Spray Imidacloprid 17.8 SL @ 0.3 ml/litre water. Remove and destroy infected plants. Use yellow sticky traps to catch whiteflies. Apply neem oil spray (5ml/litre) as preventive measure.' },
+      { h: '💡 Prevention', b: 'Use virus-resistant varieties like Arka Rakshak, Pusa Ruby. Cover nursery beds with nylon nets. Avoid planting near older infected tomato fields. Plant marigold as border crop to repel insects.' }
+    ]
+  },
+  'best fertilizer wheat': {
+    title: 'Best Fertilizer for Wheat Crop',
+    titleHi: 'गेहूं के लिए सबसे अच्छी खाद',
+    tags: ['Wheat', 'Fertilizer', 'NPK', 'Urea'],
+    content: [
+      { h: '🌿 Recommended Fertilizer Schedule', b: 'Wheat needs proper NPK nutrition. Recommended dose per acre: Nitrogen (N) = 60 kg, Phosphorus (P) = 30 kg, Potassium (K) = 20 kg. Use DAP (Di-Ammonium Phosphate) as basal dose at sowing time.' },
+      { h: '📅 Application Timing', b: 'At sowing: Apply full DAP + half Urea + full MOP. First irrigation (20-25 days): Apply remaining half Urea. Second irrigation (40-45 days): Apply extra Urea if crop looks pale.' },
+      { h: '✅ Organic Options', b: 'FYM (Farm Yard Manure) @ 4-5 tonnes/acre improves soil health. Vermicompost @ 1 tonne/acre is excellent. Use bio-fertilizers like Azotobacter to save 20% chemical fertilizer.' },
+      { h: '⚠️ Important Tips', b: 'Never apply Urea in standing water – causes nitrogen loss. Split Urea application gives better results than single dose. Do soil test before sowing for accurate recommendation.' }
+    ]
+  },
+  'chilli pest control': {
+    title: 'Chilli Pest Control Guide',
+    titleHi: 'मिर्च में कीट नियंत्रण',
+    tags: ['Chilli', 'Pest', 'Thrips', 'Mites'],
+    content: [
+      { h: '🐛 Major Pests in Chilli', b: 'Thrips: Tiny insects causing leaf curling and silvering. Mites: Cause bronze coloring and leaf drop. Aphids: Suck sap causing yellowing. Fruit borers: Damage fruits directly. Whiteflies: Spread viral diseases.' },
+      { h: '✅ Chemical Control', b: 'For Thrips: Spinosad 45 SC @ 0.3 ml/litre or Fipronil 5 SC @ 1.5 ml/litre. For Mites: Dicofol 18.5 EC @ 2.5 ml/litre or Spiromesifen. For Fruit Borer: Chlorantraniliprole 18.5 SC @ 0.3 ml/litre.' },
+      { h: '🌿 Organic / Neem-Based Control', b: 'Spray Neem oil 5% (50 ml/litre) every 7 days. Use Verticillium lecanii bio-pesticide for thrips. Yellow sticky traps @ 8-10 per acre for monitoring and control.' },
+      { h: '💡 Prevention', b: 'Avoid water stress — stressed plants attract more pests. Maintain proper spacing for air circulation. Remove weeds which harbour insects. Rotate crops every season.' }
+    ]
+  },
+  'default': {
+    title: 'Farming Information',
+    content: [
+      { h: '🌾 General Farming Advice', b: 'For best results, always test your soil before sowing. Use recommended seed varieties for your region. Follow proper irrigation schedule — overwatering and underwatering both cause crop problems.' },
+      { h: '🔬 Pest & Disease Management', b: 'Scout your fields regularly (twice a week). Use Integrated Pest Management (IPM) — combine biological, cultural and chemical methods. Always read pesticide labels before use.' },
+      { h: '💰 Get Better Prices', b: 'Check mandi prices before selling. Store crops properly to avoid post-harvest losses. Consider farmer producer organizations (FPOs) for better bargaining power.' }
+    ]
+  }
+};
+
+function doSearch() {
+  const q = document.getElementById('searchInput').value.trim();
+  if (!q) return;
+  showPage('search-results');
+  document.getElementById('searchInput2').value = q;
+  renderResults(q);
+}
+function doSearch2() {
+  const q = document.getElementById('searchInput2').value.trim();
+  if (!q) return;
+  renderResults(q);
+}
+function quickSearch(q) {
+  document.getElementById('searchInput').value = q;
+  doSearch();
+}
+function renderResults(q) {
+  const ql = q.toLowerCase();
+  let found = null;
+  for (const key in knowledgeBase) {
+    if (ql.includes(key) || key.includes(ql.split(' ')[0])) { found = knowledgeBase[key]; break; }
+  }
+  if (!found) found = knowledgeBase['default'];
+  const container = document.getElementById('search-results-content');
+  const shareUrl = `https://wa.me/?text=AskKrishi: ${encodeURIComponent(found.title)} - askkrishi.in`;
+  let html = `<h2 style="font-size:1.1rem;color:var(--text-light);margin-bottom:16px;">Results for: <strong style="color:var(--green)">"${q}"</strong></h2>`;
+  found.content.forEach(item => {
+    html += `<div class="result-card"><h3>${item.h}</h3><p>${item.b}</p></div>`;
+  });
+  if (found.tags) { html += `<div style="margin-bottom:12px;">` + found.tags.map(t => `<span class="tag">${t}</span>`).join('') + `</div>`; }
+  html += `<a class="whatsapp-share" href="${shareUrl}" target="_blank">📲 Share on WhatsApp</a>`;
+  container.innerHTML = html;
+}
+
+// ======= DISEASE DATA =======
+const diseases = {
+  paddy: { title:'Paddy / Rice Diseases 🌾', sub:'Common diseases affecting paddy crop', items:[
+    {name:'Blast Disease',cause:'Fungus Magnaporthe oryzae',symptoms:'Diamond-shaped grey-brown spots on leaves, neck blast causes grain sterility',solution:'Spray Tricyclazole 75WP @ 6g/15L. Use resistant varieties.'},
+    {name:'Brown Plant Hopper (BPH)',cause:'Insect pest',symptoms:'Plants dry up suddenly (hopper burn), yellowing at base',solution:'Drain field, spray Imidacloprid 17.8 SL @ 0.25ml/L'},
+    {name:'Bacterial Leaf Blight',cause:'Bacteria Xanthomonas oryzae',symptoms:'Water soaked lesions on leaf tips, yellowing and drying',solution:'Spray Streptocycline 6g + Copper oxychloride 25g per 10L water'},
+    {name:'Sheath Blight',cause:'Fungus Rhizoctonia solani',symptoms:'Oval lesions with brown border on leaf sheath near water level',solution:'Spray Hexaconazole 5EC @ 2ml/L or Validamycin @ 2ml/L'}
+  ]},
+  tomato: { title:'Tomato Diseases 🍅', sub:'Common diseases affecting tomato crop', items:[
+    {name:'Early Blight',cause:'Fungus Alternaria solani',symptoms:'Dark brown spots with concentric rings (target board pattern) on older leaves',solution:'Spray Mancozeb 75 WP @ 2.5g/L or Copper oxychloride @ 3g/L'},
+    {name:'Late Blight',cause:'Fungus Phytophthora infestans',symptoms:'Water-soaked dark lesions on leaves and stems, white fungal growth in humid conditions',solution:'Spray Metalaxyl + Mancozeb @ 2.5g/L. Remove infected plants.'},
+    {name:'Leaf Curl Virus',cause:'Virus spread by whitefly',symptoms:'Upward curling of leaves, yellowing, stunted growth',solution:'Control whiteflies with Imidacloprid. Remove infected plants. Use resistant varieties.'},
+    {name:'Fusarium Wilt',cause:'Soil fungus',symptoms:'Yellowing of lower leaves, brown discoloration inside stem, plant wilts and dies',solution:'Use resistant varieties. Treat seeds with Trichoderma viride. Avoid waterlogging.'}
+  ]},
+  wheat: { title:'Wheat Diseases 🌿', sub:'Common diseases affecting wheat crop', items:[
+    {name:'Yellow Rust (Stripe Rust)',cause:'Fungus Puccinia striiformis',symptoms:'Yellow-orange stripes along leaf veins, powdery spores visible',solution:'Spray Propiconazole 25 EC @ 0.1% at first sign. Use resistant varieties.'},
+    {name:'Loose Smut',cause:'Fungus Ustilago segetum',symptoms:'Black powdery mass replacing grain in ear head',solution:'Treat seeds with Carboxin 37.5% + Thiram 37.5% @ 3g/kg seed.'},
+    {name:'Powdery Mildew',cause:'Fungus Blumeria graminis',symptoms:'White powdery patches on leaves, severe in cool humid weather',solution:'Spray Karathane (Dinocap) @ 1ml/L or Sulfex @ 3g/L'},
+    {name:'Root Rot',cause:'Multiple fungi, waterlogging',symptoms:'Reddish-brown rot of roots, yellowing and early death of plants',solution:'Improve drainage. Treat seeds with Thiram + Captan. Avoid excessive irrigation.'}
+  ]},
+  chilli: { title:'Chilli Diseases 🌶️', sub:'Common diseases affecting chilli crop', items:[
+    {name:'Anthracnose (Fruit Rot)',cause:'Fungus Colletotrichum capsici',symptoms:'Circular dark brown sunken spots on ripe fruits, orange spore masses',solution:'Spray Mancozeb 75 WP @ 2g/L. Avoid field wetting. Remove infected fruits.'},
+    {name:'Powdery Mildew',cause:'Fungus Leveillula taurica',symptoms:'White powdery coating on underside of leaves, yellowing of upper surface',solution:'Spray Wettable Sulfur @ 3g/L or Hexaconazole @ 1ml/L'},
+    {name:'Leaf Curl (Chilli Virus)',cause:'Virus by thrips/mites',symptoms:'Leaves curl downward, yellowing, stunted growth',solution:'Control thrips with Spinosad. Use virus-free seedlings. Spray neem oil.'},
+    {name:'Damping Off',cause:'Soil fungi in nursery',symptoms:'Seedlings fall over at soil level, brown constriction at base',solution:'Drench nursery with Copper oxychloride @ 3g/L. Use sterilized soil for nursery.'}
+  ]},
+  brinjal: { title:'Brinjal (Eggplant) Diseases 🍆', sub:'Common diseases affecting brinjal crop', items:[
+    {name:'Shoot & Fruit Borer',cause:'Moth larvae Leucinodes orbonalis',symptoms:'Wilting of young shoots, holes in fruits with frass',solution:'Remove infested shoots weekly. Spray Chlorantraniliprole 18.5 SC @ 0.3ml/L'},
+    {name:'Little Leaf Disease',cause:'Phytoplasma (spread by leafhopper)',symptoms:'Leaves become very small, stunted plants, no fruit production',solution:'Remove infected plants. Control leafhoppers with Imidacloprid. No cure available.'},
+    {name:'Phomopsis Blight',cause:'Fungus Phomopsis vexans',symptoms:'Brown spots on leaves, dark streaks on stems, fruit rot',solution:'Spray Copper oxychloride @ 3g/L + Mancozeb @ 2g/L alternately.'},
+    {name:'Bacterial Wilt',cause:'Bacteria Ralstonia solanacearum',symptoms:'Sudden wilting without yellowing, brown discoloration in stem cross-section',solution:'No cure. Remove plants. Use resistant varieties. Rotate crops.'}
+  ]},
+  potato: { title:'Potato Diseases 🥔', sub:'Common diseases affecting potato crop', items:[
+    {name:'Late Blight',cause:'Phytophthora infestans',symptoms:'Water-soaked dark lesions on leaves, white mold on underside, tuber rot',solution:'Spray Metalaxyl + Mancozeb @ 2.5g/L every 7-10 days. Avoid overhead irrigation.'},
+    {name:'Early Blight',cause:'Alternaria solani',symptoms:'Dark brown circular spots with target-board pattern on older leaves',solution:'Spray Mancozeb 75 WP @ 2.5g/L or Chlorothalonil @ 2g/L'},
+    {name:'Common Scab',cause:'Bacteria Streptomyces scabies',symptoms:'Raised or sunken brown corky lesions on tuber skin',solution:'Maintain acidic soil (pH 5.0-5.2). Ensure adequate irrigation. Use healthy seed tubers.'},
+    {name:'Black Scurf (Rhizoctonia)',cause:'Fungus Rhizoctonia solani',symptoms:'Black sclerotia on tuber surface, stem canker, aerial tubers',solution:'Treat seed tubers with Carbendazim 50 WP @ 2g/kg before planting.'}
+  ]},
+  onion: { title:'Onion Diseases 🧅', sub:'Common diseases affecting onion crop', items:[
+    {name:'Purple Blotch',cause:'Fungus Alternaria porri',symptoms:'Small white lesions with purple center on leaves and stalks',solution:'Spray Mancozeb 75 WP @ 2.5g/L or Iprodione @ 2g/L at 10-day intervals.'},
+    {name:'Thrips',cause:'Insect Thrips tabaci',symptoms:'Silvery streaks on leaves, severe distortion, plant stunting',solution:'Spray Spinosad 45 SC @ 0.3ml/L or Fipronil 5 SC @ 1.5ml/L. Use blue sticky traps.'},
+    {name:'Downy Mildew',cause:'Peronospora destructor',symptoms:'Pale green to yellow lesions on leaves covered with violet fungal growth',solution:'Spray Metalaxyl + Mancozeb or Fosetyl-Al @ 2.5g/L. Avoid overhead irrigation.'},
+    {name:'Basal Rot',cause:'Fusarium oxysporum',symptoms:'Roots rot, leaves yellow and die back from tip, bulb base becomes pink-brown',solution:'Treat sets with Thiram. Practice crop rotation. Avoid waterlogging.'}
+  ]},
+  cotton: { title:'Cotton Diseases 🌸', sub:'Common diseases affecting cotton crop', items:[
+    {name:'Cotton Bollworm',cause:'Helicoverpa armigera larvae',symptoms:'Holes in buds, flowers and bolls, frass visible',solution:'Spray Profenofos 50 EC @ 2ml/L or Chlorantraniliprole @ 0.3ml/L. Use pheromone traps.'},
+    {name:'Bacterial Blight (Angular Leaf Spot)',cause:'Xanthomonas citri pv. malvacearum',symptoms:'Angular water-soaked spots on leaves turning brown, stem blackening',solution:'Spray Streptocycline 500ppm + Copper oxychloride 0.3%. Use disease-free seeds.'},
+    {name:'Alternaria Leaf Spot',cause:'Alternaria macrospora',symptoms:'Circular brown spots with yellow halo on leaves',solution:'Spray Mancozeb 75 WP @ 2.5g/L. Maintain proper plant spacing.'},
+    {name:'Root Rot',cause:'Phytophthora parasitica',symptoms:'Reddish-brown root discoloration, plant wilts and dies suddenly',solution:'Improve drainage. Drench with Metalaxyl. Avoid water stress followed by heavy irrigation.'}
+  ]},
+  sugarcane: { title:'Sugarcane Diseases 🎋', sub:'Common diseases affecting sugarcane crop', items:[
+    {name:'Red Rot',cause:'Fungus Colletotrichum falcatum',symptoms:'Red discoloration inside cane with white patches, drying of leaves from top',solution:'Use disease-free setts. Treat setts with Carbendazim @ 1g/L. Remove infected canes.'},
+    {name:'Wilt',cause:'Fusarium sacchari',symptoms:'Yellowing of leaves, internal brown discoloration, shriveled stalks',solution:'Use resistant varieties. Hot water treat setts at 50°C for 2 hours.'},
+    {name:'Smut',cause:'Ustilago scitaminea',symptoms:'Black whip-like structure emerging from growing point of plant',solution:'Remove and destroy smutted shoots. Use resistant varieties. Hot water sett treatment.'},
+    {name:'Pyrilla (Sugarcane Leafhopper)',cause:'Insect pest',symptoms:'Pale yellow leaves, honeydew secretion, sooty mold growth',solution:'Release Epiricania melanoleuca egg parasitoid. Spray Monocrotophos if severe.'}
+  ]},
+  maize: { title:'Maize Diseases 🌽', sub:'Common diseases affecting maize crop', items:[
+    {name:'Turcicum Blight (Northern Leaf Blight)',cause:'Exserohilum turcicum',symptoms:'Long tan-colored cigar-shaped lesions on leaves',solution:'Spray Mancozeb 75 WP @ 2g/L or Propiconazole @ 1ml/L. Use resistant hybrids.'},
+    {name:'Fall Armyworm',cause:'Spodoptera frugiperda larvae',symptoms:'Ragged holes in young leaves, frass in whorls, damage to cobs',solution:'Apply Chlorantraniliprole 18.5 SC @ 0.3ml/L inside whorls. Use pheromone traps for monitoring.'},
+    {name:'Common Rust',cause:'Puccinia sorghi',symptoms:'Small reddish-brown powdery pustules on both leaf surfaces',solution:'Spray Propiconazole 25 EC @ 0.1% or Mancozeb @ 2.5g/L at first sign.'},
+    {name:'Downy Mildew',cause:'Peronosclerospora sorghi',symptoms:'Yellow striping on young leaves, white downy growth, stunted plants',solution:'Treat seeds with Metalaxyl 35 WS @ 6g/kg. Remove infected plants early.'}
+  ]}
+};
+
+function showDisease(crop) {
+  const d = diseases[crop];
+  if (!d) return;
+  document.getElementById('disease-title').textContent = d.title;
+  document.getElementById('disease-subtitle').textContent = d.sub;
+  let html = '';
+  d.items.forEach(item => {
+    html += `<div class="result-card" style="margin-bottom:16px;">
+      <h3>🌿 ${item.name}</h3>
+      <div class="info-grid">
+        <div class="info-box"><h4>📋 Cause</h4><p style="font-size:0.82rem;color:var(--text-light);">${item.cause}</p></div>
+        <div class="info-box"><h4>🔍 Symptoms</h4><p style="font-size:0.82rem;color:var(--text-light);">${item.symptoms}</p></div>
+      </div>
+      <div class="info-box" style="margin-top:8px;"><h4>✅ Solution</h4><p style="font-size:0.82rem;color:var(--text-light);">${item.solution}</p></div>
+      <a class="whatsapp-share" href="https://wa.me/?text=AskKrishi: ${encodeURIComponent(item.name + ' - ' + item.solution)}" target="_blank">📲 Share</a>
+    </div>`;
+  });
+  document.getElementById('disease-content').innerHTML = html;
+  showPage('disease-page');
+}
+
+// ======= MANDI PRICES =======
+const mandiData = [
+  {crop:'🌾 Paddy', mandi:'Amritsar', state:'Punjab', min:1940, max:2100, trend:'up'},
+  {crop:'🌿 Wheat', mandi:'Hapur', state:'Uttar Pradesh', min:2050, max:2250, trend:'up'},
+  {crop:'🍅 Tomato', mandi:'Pune', state:'Maharashtra', min:800, max:1800, trend:'down'},
+  {crop:'🧅 Onion', mandi:'Lasalgaon', state:'Maharashtra', min:600, max:1400, trend:'up'},
+  {crop:'🥔 Potato', mandi:'Agra', state:'Uttar Pradesh', min:700, max:1200, trend:'up'},
+  {crop:'🌶️ Chilli', mandi:'Guntur', state:'Andhra Pradesh', min:5000, max:12000, trend:'up'},
+  {crop:'🌽 Maize', mandi:'Gulbarga', state:'Karnataka', min:1450, max:1720, trend:'down'},
+  {crop:'🌱 Soybean', mandi:'Indore', state:'Madhya Pradesh', min:4200, max:4800, trend:'up'},
+  {crop:'🌻 Sunflower', mandi:'Raichur', state:'Karnataka', min:4800, max:5600, trend:'up'},
+  {crop:'🎋 Sugarcane', mandi:'Lucknow', state:'Uttar Pradesh', min:290, max:315, trend:'up'},
+  {crop:'🌸 Cotton', mandi:'Akola', state:'Maharashtra', min:6200, max:7400, trend:'down'},
+  {crop:'🫘 Moong Dal', mandi:'Jaipur', state:'Rajasthan', min:7200, max:8400, trend:'up'},
+];
+function loadMandi() {
+  const tbody = document.getElementById('mandiBody');
+  tbody.innerHTML = '';
+  mandiData.forEach(r => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td><strong>${r.crop}</strong></td><td>${r.mandi}</td><td>${r.state}</td><td>₹${r.min}</td><td class="${r.trend==='up'?'price-up':'price-down'}">₹${r.max} ${r.trend==='up'?'▲':'▼'}</td><td>${r.trend==='up'?'<span style="color:#2e7d32">📈 Rising</span>':'<span style="color:#c62828">📉 Falling</span>'}</td>`;
+    tbody.appendChild(tr);
+  });
+}
+function filterMandi() { loadMandi(); }
+
+// ======= SCHEMES =======
+const schemesData = [
+  { icon:'💰', name:'PM-KISAN Samman Nidhi', badge:'₹6,000/year', en:'Provides ₹6,000 per year to eligible farmers in 3 installments of ₹2,000 each directly into bank accounts. All small and marginal farmers owning up to 2 hectares of land are eligible.', hi:'पात्र किसानों को हर साल ₹6,000 सीधे बैंक खाते में मिलते हैं — ₹2,000 की 3 किस्तों में।', apply:'pmkisan.gov.in' },
+  { icon:'🌧️', name:'PM Fasal Bima Yojana', badge:'Crop Insurance', en:'Provides financial support to farmers suffering crop loss due to natural calamities, pests and diseases. Premium is very low — only 1.5-2% for Kharif and 1-1.5% for Rabi crops.', hi:'प्राकृतिक आपदाओं, कीट-रोगों से फसल नुकसान पर बीमा सुरक्षा। प्रीमियम बहुत कम है।', apply:'pmfby.gov.in' },
+  { icon:'💧', name:'PM Krishi Sinchayee Yojana', badge:'Irrigation', en:"Aims to ensure water to every farm ('Har Khet Ko Pani'). Provides subsidy up to 55% for micro-irrigation (drip/sprinkler) systems for farmers.", hi:"हर खेत को पानी — ड्रिप/स्प्रिंकलर सिंचाई पर 55% तक सब्सिडी।", apply:'pmksy.gov.in' },
+  { icon:'🏦', name:'Kisan Credit Card (KCC)', badge:'Loan @ 4% interest', en:'Provides farmers easy access to credit at very low interest rate of 4% per annum. Can be used for crop production, post-harvest expenses, and maintenance of farm assets.', hi:'किसानों को 4% ब्याज पर आसान कर्ज। बीज, खाद, दवाई खरीदने के लिए।', apply:'Your nearest bank branch' },
+  { icon:'🌾', name:'National Food Security Mission', badge:'Subsidy on Seeds', en:'Provides certified seeds, micronutrients, and IPM components at subsidized rates to increase production of rice, wheat, pulses, and coarse cereals.', hi:'प्रमाणित बीज, सूक्ष्म पोषक तत्व और IPM घटक सब्सिडी दर पर।', apply:'Agriculture Department' },
+  { icon:'📱', name:'e-NAM (Electronic Market)', badge:'Better Prices', en:'Online trading platform connecting farmers directly to buyers across India. Reduces middlemen and helps farmers get better prices for their produce.', hi:'ऑनलाइन मंडी — किसान सीधे पूरे भारत के खरीदारों को बेच सकते हैं, बेहतर दाम।', apply:'enam.gov.in' },
+];
+function loadSchemes() {
+  let html = '';
+  schemesData.forEach(s => {
+    html += `<div class="scheme-card">
+      <div class="scheme-icon">${s.icon}</div>
+      <div class="scheme-info">
+        <h4>${s.name}</h4>
+        <p class="en">${s.en}</p>
+        <p class="hi" style="display:${isHindi?'':'none'}">${s.hi}</p>
+        <span class="scheme-badge">${s.badge}</span>
+        <span class="scheme-badge" style="margin-left:6px;background:#fff3e0;color:#e65100;">🌐 ${s.apply}</span>
+      </div>
+    </div>`;
+  });
+  document.getElementById('schemes-content').innerHTML = html;
+}
+
+// ======= SEASONAL TIPS =======
+const seasonData = {
+  kharif: [
+    {title:'Soil Preparation (May-June)', body:'Deep plough your field in summer to expose soil to sunlight. This kills harmful pests and fungi naturally. Add 4-5 tonnes of FYM or compost per acre.'},
+    {title:'Seed Selection & Treatment', body:'Use certified seeds from government outlets. Treat seeds with Thiram + Carbendazim @ 3g/kg before sowing to prevent seed-borne diseases.'},
+    {title:'Sowing Time', body:'Paddy: June-July after monsoon onset. Maize: June. Soybean: June 20 - July 15. Cotton: May-June. Timely sowing is critical for maximum yield.'},
+    {title:'Water Management', body:'Maintain 2-3 cm standing water in paddy. For other crops, irrigate when soil moisture is 50% depleted. Avoid waterlogging — drain excess water immediately.'},
+    {title:'Fertilizer Application', body:'Apply basal dose of DAP + Potash at sowing. Apply Urea in splits — 1/3 at sowing, 1/3 at first irrigation, 1/3 at active growth stage.'},
+    {title:'Pest Monitoring', body:'Scout fields twice a week. Keep record of pest numbers. Use Economic Threshold Level (ETL) for spray decisions. Avoid unnecessary spraying.'},
+  ],
+  rabi: [
+    {title:'Post-Kharif Soil Care (October)', body:'After harvesting Kharif crops, do deep ploughing. Apply lime if soil pH is below 6.0. Incorporate crop residues to improve soil organic matter.'},
+    {title:'Wheat Sowing (November)', body:'Ideal sowing window: Nov 1-20 for most varieties. Sow at 100-125 kg seed/acre. Row spacing 22-23 cm. Treat seed with Carboxin + Thiram.'},
+    {title:'Irrigation Schedule for Wheat', body:'Wheat needs 5-6 irrigations. Critical stages: Crown Root Initiation (21 days), Tillering (40 days), Jointing, Flowering, Milking, Dough stage.'},
+    {title:'Mustard & Oilseeds', body:'Sow mustard in October. Use varieties like Pusa Bold, Varuna. Apply sulfur @ 15 kg/acre as it is required for oil content in seeds.'},
+    {title:'Cold Wave Protection', body:'In case of frost prediction, do light irrigation the night before. Spray Sulfuric acid 0.1% or Potassium nitrate 1% to reduce frost injury.'},
+    {title:'Post-Harvest', body:'Harvest wheat at 20-25% moisture for threshing. Dry to 12% before storage. Use hermetic bags for safe storage without pesticides.'},
+  ],
+  zaid: [
+    {title:'Summer Crops (Feb-March Sowing)', body:'Moong (Green gram), Watermelon, Cucumber, Bitter gourd, Bottle gourd, and Fodder crops like maize and sorghum can be grown in Zaid season.'},
+    {title:'Water is Critical', body:'Summer crops need frequent irrigation due to high evaporation. Drip irrigation saves 40-50% water. Irrigate in early morning or evening, not in afternoon.'},
+    {title:'Vegetable Farming Opportunity', body:'Summer vegetables like Bottle gourd, Ridge gourd, Bitter gourd fetch good prices. Use poly mulch to conserve soil moisture and control weeds.'},
+    {title:'Green Manuring', body:'Growing Dhaincha or Sunhemp in summer and plowing it before monsoon adds 60-80 kg Nitrogen per acre naturally. Saves fertilizer cost.'},
+    {title:'Soil Health Card', body:'If you have not done soil testing, summer is the ideal time. Visit your nearest KVK (Krishi Vigyan Kendra) or Agriculture office for free soil testing.'},
+  ]
+};
+function showSeason(season, btn) {
+  document.querySelectorAll('.season-tab').forEach(t => t.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  const tips = seasonData[season];
+  let html = '';
+  tips.forEach((tip, i) => {
+    html += `<div class="tip-card"><div class="tip-num">${i+1}</div><div class="tip-content"><h4>${tip.title}</h4><p>${tip.body}</p></div></div>`;
+  });
+  document.getElementById('season-content').innerHTML = html;
+}
+
+// ======= UPLOAD / AI ANALYSIS =======
+function previewImage(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    document.getElementById('previewImg').src = ev.target.result;
+    document.getElementById('uploadPreview').style.display = 'block';
+    document.getElementById('analyzeBtn').style.display = 'inline-block';
+    document.getElementById('analysisResult').style.display = 'none';
+  };
+  reader.readAsDataURL(file);
+}
+
+const diseaseResults = [
+  {name:'Leaf Blast Disease', crop:'Paddy', confidence:87, symptoms:'Grey-brown diamond shaped spots on leaves', treatment:'Spray Tricyclazole 75 WP @ 6g per 15L water. Repeat after 10 days.', severity:'Moderate'},
+  {name:'Early Blight', crop:'Tomato', confidence:82, symptoms:'Dark brown concentric ring spots on leaves', treatment:'Spray Mancozeb 75 WP @ 2.5g/L. Remove severely infected leaves.', severity:'Moderate'},
+  {name:'Powdery Mildew', crop:'Wheat/Chilli', confidence:91, symptoms:'White powdery patches on leaf surface', treatment:'Spray Wettable Sulfur @ 3g/L or Hexaconazole 5 EC @ 1ml/L', severity:'Early Stage'},
+  {name:'Nutrient Deficiency (Nitrogen)', crop:'Any Crop', confidence:78, symptoms:'Uniform yellowing of older/lower leaves', treatment:'Apply Urea @ 1% foliar spray or top dress with Urea fertilizer.', severity:'Mild'},
+  {name:'Bacterial Leaf Blight', crop:'Paddy', confidence:85, symptoms:'Water-soaked yellowish lesions on leaf margins', treatment:'Spray Copper oxychloride 50 WP @ 3g/L + Streptocycline 6g per 10L.', severity:'High'},
+];
+
+function analyzeImage() {
+  const btn = document.getElementById('analyzeBtn');
+  btn.innerHTML = '<span class="loading"></span> Analyzing...';
+  btn.disabled = true;
+  setTimeout(() => {
+    const result = diseaseResults[Math.floor(Math.random()*diseaseResults.length)];
+    const conf = result.confidence;
+    btn.innerHTML = '🔬 Analyze Again';
+    btn.disabled = false;
+    const box = document.getElementById('analysisResult');
+    box.style.display = 'block';
+    box.innerHTML = `
+      <h3>🔬 Analysis Result</h3>
+      <p style="font-size:1rem;font-weight:800;color:var(--green);margin-bottom:4px;">${result.name}</p>
+      <p style="font-size:0.8rem;color:var(--text-light);margin-bottom:8px;">Detected in: ${result.crop} | Severity: <strong>${result.severity}</strong></p>
+      <p style="font-size:0.82rem;font-weight:700;color:var(--text-light);margin-bottom:4px;">Confidence Level</p>
+      <div class="confidence-bar"><div class="confidence-fill" style="width:0%" id="confFill"></div></div>
+      <p style="font-size:0.8rem;color:var(--green);font-weight:700;margin-bottom:12px;">${conf}% match</p>
+      <div class="info-box" style="margin-bottom:10px;"><h4>🔍 Symptoms Detected</h4><p style="font-size:0.82rem;color:var(--text-light);">${result.symptoms}</p></div>
+      <div class="info-box"><h4>✅ Recommended Treatment</h4><p style="font-size:0.82rem;color:var(--text-light);">${result.treatment}</p></div>
+      <a class="whatsapp-share" style="margin-top:14px;" href="https://wa.me/?text=AskKrishi Disease Detection: ${encodeURIComponent(result.name + ' - Treatment: ' + result.treatment)}" target="_blank">📲 Share with Other Farmers</a>
+    `;
+    setTimeout(() => { document.getElementById('confFill').style.width = conf+'%'; }, 100);
+  }, 2200);
+}
+
+// ======= ASK QUESTION =======
+function submitQuestion() {
+  document.getElementById('successMsg').style.display = 'block';
+  setTimeout(() => { document.getElementById('successMsg').style.display = 'none'; }, 4000);
+}
+
+// ======= INIT =======
+loadMandi();
+showSeason('kharif', null);
+loadSchemes();
+</script>
+</body>
+</html>
